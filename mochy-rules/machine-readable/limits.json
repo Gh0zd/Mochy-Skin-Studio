@@ -1,0 +1,228 @@
+{
+  "structure": {
+    "maxBlocksPerList": 40,
+    "maxGroupDepth": 4,
+    "maxBarTabs": 6,
+    "barLabelChars": 20,
+    "maxSheets": 12,
+    "maxActions": 12,
+    "actionTitleChars": 40,
+    "maxMenuItems": 10,
+    "menuItemTitleChars": 30
+  },
+  "zip": {
+    "unpackedExtensions": [
+      "png",
+      "jpg",
+      "jpeg",
+      "webp",
+      "gif",
+      "otf",
+      "ttf",
+      "agsl",
+      "sksl",
+      "eel"
+    ]
+  },
+  "video": {
+    "notUnpacked": [
+      "webm",
+      "mp4",
+      "mkv",
+      "mov",
+      "avi",
+      "m4v"
+    ],
+    "mediaFieldValues": [
+      "auto",
+      "video",
+      "animated",
+      "canvas",
+      "still",
+      "off",
+      "none",
+      "<url>"
+    ]
+  },
+  "look": {
+    "blurQuality": [
+      "LOW",
+      "HIGH"
+    ],
+    "bottomBar": [
+      "FROSTED",
+      "MODULE"
+    ]
+  },
+  "blocks": {
+    "stack": {
+      "align": [
+        "center",
+        "top",
+        "bottom",
+        "start",
+        "end"
+      ]
+    },
+    "scroll": {
+      "direction": [
+        "column",
+        "row"
+      ]
+    }
+  },
+  "glassShader": {
+    "customUniformsMax": 24
+  },
+  "bar": {
+    "fieldsInParser": [
+      "tabs",
+      "height",
+      "side",
+      "corner",
+      "glass",
+      "fill",
+      "colors",
+      "gradient",
+      "iconSize",
+      "drag",
+      "outline",
+      "shadow",
+      "labels",
+      "color",
+      "active",
+      "indicator",
+      "shader",
+      "uniforms",
+      "keyframes",
+      "press",
+      "select",
+      "idle",
+      "collapse",
+      "pillOverflow",
+      "settingsInHeader",
+      "designWidth",
+      "scale"
+    ],
+    "labels": [
+      "never",
+      "selected",
+      "always"
+    ],
+    "indicator": [
+      "pill",
+      "dot",
+      "line",
+      "glow",
+      "none"
+    ],
+    "settingsTabAlwaysKeptUnlessHeader": true
+  },
+  "mini": {
+    "align": [
+      "start",
+      "center",
+      "end"
+    ],
+    "height": {
+      "min": 44,
+      "max": 72,
+      "default": 64
+    },
+    "side": {
+      "min": 8,
+      "max": 40,
+      "default": 24
+    },
+    "padding": {
+      "min": 0,
+      "max": 32,
+      "default": 0
+    }
+  },
+  "menuStyle": {
+    "layout": [
+      "stack",
+      "pill",
+      "card",
+      "grid"
+    ]
+  },
+  "menuLayouts": {
+    "allLayouts": [
+      "dim",
+      "backdropBlur",
+      "atBottom",
+      "showDefaults",
+      "triggerIcon"
+    ],
+    "stack": {
+      "usesFields": [
+        "fill",
+        "activeFill",
+        "ink",
+        "labelColor",
+        "labelFill",
+        "corner",
+        "stroke",
+        "strokeColor",
+        "glass",
+        "size",
+        "gap"
+      ]
+    },
+    "pill": {
+      "usesFields": [
+        "fill",
+        "activeFill",
+        "ink",
+        "labelColor",
+        "corner",
+        "stroke",
+        "strokeColor",
+        "glass",
+        "size",
+        "gap"
+      ]
+    },
+    "card": {
+      "usesFields": [
+        "fill",
+        "activeFill",
+        "ink",
+        "labelColor",
+        "corner",
+        "stroke",
+        "strokeColor",
+        "glass"
+      ]
+    },
+    "grid": {
+      "usesFields": [
+        "columns",
+        "fill",
+        "activeFill",
+        "ink",
+        "labelColor",
+        "corner",
+        "stroke",
+        "strokeColor",
+        "glass",
+        "gap"
+      ]
+    }
+  },
+  "widthlessBlocks": [
+    "title",
+    "artist",
+    "album",
+    "text",
+    "time",
+    "progress",
+    "volume",
+    "visualizer",
+    "controls",
+    "lyrics",
+    "queue"
+  ]
+}

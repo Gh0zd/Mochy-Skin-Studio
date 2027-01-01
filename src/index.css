@@ -1,0 +1,694 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+    /* Exact Mochy Skin Studio previous interface palette */
+    --studio-deep: #242424;
+    --studio-bg: #2B2B2B;
+    --studio-well: #282828;
+    --studio-card: #323232;
+    --studio-card-soft: #2E2E2E;
+    --studio-raised: #363636;
+    --studio-hover: #444444;
+    --studio-hairline: #242424;
+    --studio-hairline-strong: #464646;
+    --studio-text: #EAEAEA;
+    --studio-text-secondary: #BDBDBD;
+    --studio-text-muted: #9A9A9A;
+    --studio-primary-bg: #2680EB;
+    --studio-primary-fg: #FFFFFF;
+    --studio-primary-hover: #1E6FD4;
+    --studio-accent: #2680EB;
+    --studio-accent-hover: #1E6FD4;
+    --studio-positive: #3FB950;
+    --studio-negative: #F85149;
+    --studio-scrollbar: #4E4E4E;
+    --studio-scrollbar-hover: #646464;
+    --studio-checker-a: #2B2B2B;
+    --studio-checker-b: #3A3A3A;
+    --studio-slider-track: #525252;
+    --studio-slider-thumb: #D4D4D4;
+    --studio-slider-thumb-ring: #1E1E1E;
+    --studio-shadow-pop: 0 12px 32px rgba(0, 0, 0, 0.55);
+    --studio-shadow-modal: 0 20px 56px rgba(0, 0, 0, 0.68);
+    --studio-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  html,
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--studio-bg);
+    color: var(--studio-text);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .font-mono,
+  .tabular-nums {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  button,
+  a,
+  select,
+  input,
+  textarea {
+    transition-timing-function: var(--studio-ease);
+  }
+
+  :focus-visible {
+    outline: 1.5px solid color-mix(in srgb, var(--studio-accent) 72%, transparent);
+    outline-offset: 1px;
+  }
+}
+
+/* Custom studio scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--studio-scrollbar);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--studio-scrollbar-hover);
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Transparency checkerboard for canvas & swatches */
+.checkerboard-bg {
+  background-color: var(--studio-checker-a);
+  background-image:
+    linear-gradient(45deg, var(--studio-checker-b) 25%, transparent 25%),
+    linear-gradient(-45deg, var(--studio-checker-b) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, var(--studio-checker-b) 75%),
+    linear-gradient(-45deg, transparent 75%, var(--studio-checker-b) 75%);
+  background-size: 14px 14px;
+  background-position: 0 0, 0 7px, 7px -7px, -7px 0;
+}
+
+/* Marching ants animation for studio selections */
+@keyframes marchingAnts {
+  to {
+    stroke-dashoffset: -12;
+  }
+}
+
+.marching-ants {
+  animation: marchingAnts 0.6s linear infinite;
+}
+
+/* Range input styling for crisp studio sliders */
+input[type="range"].studio-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"].studio-slider::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--studio-slider-track);
+  border: 1px solid #1E1E1E;
+}
+
+input[type="range"].studio-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  background: var(--studio-slider-thumb);
+  border: 1px solid var(--studio-slider-thumb-ring);
+  margin-top: -5px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+  transition: background-color 140ms ease, transform 140ms ease;
+}
+
+input[type="range"].studio-slider::-webkit-slider-thumb:hover {
+  background: #FFFFFF;
+  transform: scale(1.08);
+}
+
+input[type="range"].studio-slider:active::-webkit-slider-thumb {
+  background: var(--studio-accent);
+}
+
+/* Live studio preview animations for button clicks and song transitions */
+@keyframes mochyClickPop {
+  0% { transform: scale(1); }
+  45% { transform: scale(var(--mochy-click-scale, 1.2)); }
+  100% { transform: scale(1); }
+}
+
+@keyframes mochyClickBounce {
+  0% { transform: translateY(0) scale(1); }
+  35% { transform: translateY(-6px) scale(var(--mochy-click-scale, 1.24)); }
+  70% { transform: translateY(2px) scale(0.94); }
+  100% { transform: translateY(0) scale(1); }
+}
+
+@keyframes mochyClickPulse {
+  0% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(var(--mochy-click-scale, 1.18)); opacity: 0.65; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes mochyClickSpin {
+  0% { transform: rotate(0deg) scale(1); }
+  50% { transform: rotate(180deg) scale(var(--mochy-click-scale, 1.15)); }
+  100% { transform: rotate(360deg) scale(1); }
+}
+
+@keyframes mochyClickWobble {
+  0% { transform: rotate(0deg) scale(1); }
+  25% { transform: rotate(-14deg) scale(var(--mochy-click-scale, 1.15)); }
+  50% { transform: rotate(12deg) scale(var(--mochy-click-scale, 1.12)); }
+  75% { transform: rotate(-6deg) scale(1.04); }
+  100% { transform: rotate(0deg) scale(1); }
+}
+
+@keyframes mochyClickFlip {
+  0% { transform: perspective(300px) rotateY(0deg) scale(1); }
+  50% { transform: perspective(300px) rotateY(180deg) scale(var(--mochy-click-scale, 1.15)); }
+  100% { transform: perspective(300px) rotateY(360deg) scale(1); }
+}
+
+@keyframes mochyClickFlipX {
+  0% { transform: perspective(300px) rotateX(0deg) scale(1); }
+  50% { transform: perspective(300px) rotateX(180deg) scale(var(--mochy-click-scale, 1.15)); }
+  100% { transform: perspective(300px) rotateX(360deg) scale(1); }
+}
+
+@keyframes mochyClickJelly {
+  0% { transform: scale(1, 1); }
+  25% { transform: scale(1.22, 0.8); }
+  50% { transform: scale(0.88, var(--mochy-click-scale, 1.18)); }
+  75% { transform: scale(1.06, 0.94); }
+  100% { transform: scale(1, 1); }
+}
+
+@keyframes mochyClickHeartbeat {
+  0% { transform: scale(1); }
+  20% { transform: scale(var(--mochy-click-scale, 1.24)); }
+  40% { transform: scale(1); }
+  60% { transform: scale(1.16); }
+  100% { transform: scale(1); }
+}
+
+@keyframes mochyClickHop {
+  0% { transform: translateY(0) scale(1); }
+  40% { transform: translateY(-12px) scale(var(--mochy-click-scale, 1.12)); }
+  75% { transform: translateY(2px) scale(0.96); }
+  100% { transform: translateY(0) scale(1); }
+}
+
+@keyframes mochyClickKick {
+  0% { transform: scale(1) rotate(0deg); }
+  30% { transform: scale(var(--mochy-click-scale, 1.22)) rotate(-4deg); }
+  65% { transform: scale(0.97) rotate(2deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+@keyframes mochyClickTwang {
+  0% { transform: scaleX(1) rotate(0deg); }
+  25% { transform: scaleX(var(--mochy-click-scale, 1.18)) rotate(8deg); }
+  55% { transform: scaleX(0.94) rotate(-6deg); }
+  100% { transform: scaleX(1) rotate(0deg); }
+}
+
+@keyframes mochyClickDip {
+  0% { transform: translateY(0) scale(1); opacity: 1; }
+  40% { transform: translateY(4px) scale(0.88); opacity: 0.82; }
+  100% { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+@keyframes mochyClickLikePop {
+  0% { transform: scale(1) rotate(0deg); }
+  30% { transform: scale(var(--mochy-click-scale, 1.3)) rotate(-10deg); }
+  60% { transform: scale(0.94) rotate(6deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+@keyframes mochyClickWake {
+  0% { transform: scale(1) rotate(0deg); }
+  40% { transform: scale(var(--mochy-click-scale, 1.26)) rotate(-8deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+@keyframes mochyClickNeedleDrop {
+  0% { transform: translateY(-8px) rotate(-12deg) scale(1); }
+  45% { transform: translateY(3px) rotate(4deg) scale(var(--mochy-click-scale, 1.12)); }
+  100% { transform: translateY(0) rotate(0deg) scale(1); }
+}
+
+@keyframes mochyClickSwayKick {
+  0% { transform: translateX(0) scaleX(1) rotate(0deg); }
+  30% { transform: translateX(12px) scaleX(var(--mochy-click-scale, 1.14)) rotate(4deg); }
+  65% { transform: translateX(-4px) scaleX(0.96) rotate(-2deg); }
+  100% { transform: translateX(0) scaleX(1) rotate(0deg); }
+}
+
+@keyframes mochyClickSoftpress {
+  0% { transform: scale(1); }
+  35% { transform: scale(0.86); animation-timing-function: cubic-bezier(0, 0, 0.2, 1); }
+  70% { transform: scale(1.06); }
+  100% { transform: scale(1); }
+}
+
+@keyframes mochyEnterFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes mochyEnterRise {
+  from { opacity: 0; transform: translateY(22px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes mochyEnterDrop {
+  from { opacity: 0; transform: translateY(-22px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes mochyEnterZoom {
+  from { opacity: 0; transform: scale(0.75); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes mochyEnterSlideStart {
+  from { opacity: 0; transform: translateX(-34px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes mochyEnterSlideEnd {
+  from { opacity: 0; transform: translateX(34px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes mochyEnterDiscEnter {
+  0% { opacity: 0; transform: scale(0.9); filter: blur(8px); }
+  62% { opacity: 1; transform: scale(1.02); filter: blur(0px); }
+  100% { opacity: 1; transform: scale(1); filter: blur(0px); }
+}
+
+@keyframes mochyEnterGlassEnter {
+  0% { opacity: 0; transform: scale(0.93); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes mochyEnterTextSlide {
+  0% { opacity: 0; transform: translateY(12px); filter: blur(5px); }
+  100% { opacity: 1; transform: translateY(0); filter: blur(0px); }
+}
+
+@keyframes mochyEnterBadgePop {
+  0% { opacity: 0; transform: scale(0.85); }
+  60% { opacity: 1; transform: scale(1.06); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes mochyEnterSideL {
+  0% { opacity: 0; transform: translateX(42px) scale(0.9); }
+  100% { opacity: 1; transform: translateX(0) scale(1); }
+}
+
+@keyframes mochyEnterSideR {
+  0% { opacity: 0; transform: translateX(-42px) scale(0.9); }
+  100% { opacity: 1; transform: translateX(0) scale(1); }
+}
+
+@keyframes mochyEnterWebopen {
+  0% { opacity: 0; transform: scale(0.45) rotate(-10deg); }
+  72% { opacity: 1; transform: scale(1.05) rotate(2deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+
+@keyframes mochyEnterSlideUp {
+  0% { opacity: 0; transform: translateY(42px) scale(0.96); filter: blur(8px); }
+  100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0px); }
+}
+
+@keyframes mochyTabShrink {
+  0% { transform: scale(1); }
+  50% { transform: scale(0.8); }
+  100% { transform: scale(1); }
+}
+
+@keyframes mochyTabShake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-4px); }
+  45% { transform: translateX(4px); }
+  70% { transform: translateX(-2px); }
+  90% { transform: translateX(2px); }
+}
+
+@keyframes mochyTabTilt {
+  0%, 100% { transform: rotate(0deg) scale(1); }
+  35% { transform: rotate(-14deg) scale(1.1); }
+  70% { transform: rotate(8deg) scale(1.03); }
+}
+
+@keyframes mochyTabGlowPop {
+  0% { transform: scale(0.86); filter: blur(4px); opacity: 0.6; }
+  45% { transform: scale(1.22); filter: blur(0px); opacity: 1; }
+  100% { transform: scale(1); filter: blur(0px); opacity: 1; }
+}
+
+@keyframes mochyTabBreathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+@keyframes mochyTabFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+@keyframes mochyTabSway {
+  0%, 100% { transform: rotate(-6deg); }
+  50% { transform: rotate(6deg); }
+}
+
+@keyframes mochyTabPulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  25% { transform: scale(1.14); opacity: 1; }
+  50% { transform: scale(1); opacity: 0.82; }
+  75% { transform: scale(1.08); opacity: 1; }
+}
+
+@keyframes mochyTabStretchY {
+  0%, 100% { transform: scale(1, 1) translateY(0); }
+  40% { transform: scale(0.8, 1.28) translateY(-3px); }
+}
+
+@keyframes mochyTabPulseFade {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  45% { opacity: 0.4; transform: scale(1.2); }
+}
+
+@keyframes mochyTabSpinIn {
+  0% { transform: rotate(-180deg) scale(0.65); opacity: 0.4; }
+  100% { transform: rotate(0deg) scale(1); opacity: 1; }
+}
+
+@keyframes mochyTabSlideLeft {
+  0% { transform: translateX(-16px); opacity: 0.25; }
+  100% { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes mochyTabSlideRight {
+  0% { transform: translateX(16px); opacity: 0.25; }
+  100% { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes mochyTabOrbit {
+  0%, 100% { transform: translate(0, -3px); }
+  25% { transform: translate(3px, 0); }
+  50% { transform: translate(0, 3px); }
+  75% { transform: translate(-3px, 0); }
+}
+
+@keyframes mochyTabBounceIdle {
+  0%, 100% { transform: translateY(0) scale(1); }
+  20% { transform: translateY(-5px) scale(1.06); }
+  40% { transform: translateY(0) scale(1); }
+  60% { transform: translateY(-2px) scale(1.02); }
+}
+
+@keyframes mochyTabFlickerIdle {
+  0%, 100% { opacity: 1; }
+  18% { opacity: 0.55; }
+  22% { opacity: 1; }
+  64% { opacity: 0.65; }
+  68% { opacity: 1; }
+}
+
+@keyframes mochyTabSpinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes mochyTabTiltWave {
+  0%, 100% { transform: perspective(260px) rotateY(0deg) rotateX(0deg); }
+  25% { transform: perspective(260px) rotateY(16deg) rotateX(8deg); }
+  75% { transform: perspective(260px) rotateY(-16deg) rotateX(-8deg); }
+}
+
+/* Crisp dark-studio sizing for react-colorful HexAlphaColorPicker */
+.mochy-colorful .react-colorful {
+  width: 100%;
+  height: 152px;
+  gap: 8px;
+}
+
+.mochy-colorful .react-colorful__saturation {
+  border-radius: 4px;
+  border: 1px solid #3f3f3f;
+}
+
+.mochy-colorful .react-colorful__hue,
+.mochy-colorful .react-colorful__alpha {
+  height: 14px;
+  border-radius: 9999px;
+  border: 1px solid #3f3f3f;
+}
+
+.mochy-colorful .react-colorful__pointer {
+  width: 16px;
+  height: 16px;
+  border-width: 2px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.55);
+}
+
+/* Safe-area support for notched phones in portrait & horizontal landscape */
+.safe-px {
+  padding-left: max(0.5rem, env(safe-area-inset-left));
+  padding-right: max(0.5rem, env(safe-area-inset-right));
+}
+
+.safe-pb {
+  padding-bottom: max(0.25rem, env(safe-area-inset-bottom));
+}
+
+.safe-pt {
+  padding-top: env(safe-area-inset-top);
+}
+
+/* Adaptive studio preview split: side-by-side on desktop AND short landscape phones */
+.studio-split-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+}
+
+.studio-phone-frame {
+  width: min(276px, 100%);
+  height: min(520px, 68dvh);
+}
+
+.studio-phone-frame-wide {
+  width: min(290px, 100%);
+  height: min(520px, 68dvh);
+}
+
+@media (min-width: 768px) and (max-width: 1280px) {
+  .studio-split-grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 1rem;
+  }
+  .studio-split-controls {
+    grid-column: span 7 / span 7;
+  }
+  .studio-split-preview {
+    grid-column: span 5 / span 5;
+    position: sticky;
+    top: 0;
+  }
+  .studio-phone-frame {
+    width: min(262px, 100%);
+    height: min(500px, 68dvh);
+  }
+  .studio-phone-frame-wide {
+    width: min(272px, 100%);
+    height: min(500px, 68dvh);
+  }
+}
+
+@media (min-width: 1281px) {
+  .studio-split-grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+  .studio-split-controls {
+    grid-column: span 7 / span 7;
+  }
+  .studio-split-preview {
+    grid-column: span 5 / span 5;
+    position: sticky;
+    top: 0;
+  }
+}
+
+/* Compact horizontal phone layout (e.g., 667x375, 844x390, 915x412) */
+@media (orientation: landscape) and (max-height: 540px) {
+  .studio-split-grid {
+    grid-template-columns: minmax(0, 1fr) min(240px, 34vw);
+    gap: 0.75rem;
+  }
+  .studio-split-controls {
+    order: 1 !important;
+  }
+  .studio-split-preview {
+    order: 2 !important;
+    position: sticky;
+    top: 0;
+    max-height: calc(100dvh - 64px);
+    overflow-y: auto;
+  }
+  .studio-phone-frame,
+  .studio-phone-frame-wide {
+    width: 100%;
+    max-width: 210px;
+    height: min(360px, calc(100dvh - 118px));
+    border-radius: 20px;
+  }
+  .studio-compact-pad {
+    padding: 0.5rem !important;
+  }
+  .studio-landscape-hide {
+    display: none !important;
+  }
+}
+
+/* Touch comfort on phones & small tablets */
+@media (pointer: coarse), (max-width: 767px) {
+  button,
+  select,
+  input[type="checkbox"] {
+    touch-action: manipulation;
+  }
+
+  input[type="range"].studio-slider::-webkit-slider-thumb {
+    width: 18px;
+    height: 18px;
+    margin-top: -8px;
+    border-radius: 4px;
+  }
+
+  input[type="range"].studio-slider::-webkit-slider-runnable-track {
+    height: 5px;
+  }
+
+  .studio-scroll-area {
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .mobile-touch-row {
+    min-height: 44px;
+  }
+}
+
+.safe-pb {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+@keyframes mobileSheetEnter {
+  from {
+    transform: translateY(18px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.mobile-sheet-enter {
+  animation: mobileSheetEnter 190ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes graciasTacoFloat {
+  0%, 100% {
+    transform: translateY(0) rotate(-3deg);
+  }
+  50% {
+    transform: translateY(-4px) rotate(3deg);
+  }
+}
+
+@keyframes graciasKofiSheen {
+  0% {
+    transform: translateX(-140%) skewX(-18deg);
+  }
+  65%, 100% {
+    transform: translateX(260%) skewX(-18deg);
+  }
+}
+
+.gracias-taco-invite {
+  animation: graciasTacoFloat 3.2s ease-in-out infinite;
+}
+
+.gracias-kofi-btn {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #ff5e5b 0%, #e53935 100%);
+  box-shadow: 0 6px 20px rgba(255, 94, 91, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  transition: transform 160ms ease, box-shadow 180ms ease, filter 160ms ease;
+}
+
+.gracias-kofi-btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+  box-shadow: 0 10px 26px rgba(255, 94, 91, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.36);
+}
+
+.gracias-kofi-sheen {
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+  pointer-events: none;
+  animation: graciasKofiSheen 3.6s ease-in-out infinite;
+}
+
+.gracias-kofi-icon {
+  transition: transform 180ms ease;
+}
+
+.gracias-kofi-btn:hover .gracias-kofi-icon {
+  transform: scale(1.12) rotate(-6deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mobile-sheet-enter,
+  .marching-ants,
+  .gracias-taco-invite,
+  .gracias-kofi-sheen {
+    animation: none;
+  }
+}

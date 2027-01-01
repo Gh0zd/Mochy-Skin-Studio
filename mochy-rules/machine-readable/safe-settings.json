@@ -1,0 +1,259 @@
+{
+  "settings": [
+    {
+      "id": "blur"
+    },
+    {
+      "id": "disableBlur"
+    },
+    {
+      "id": "progressiveBlur"
+    },
+    {
+      "id": "blurQuality"
+    },
+    {
+      "id": "blurStrength"
+    },
+    {
+      "id": "blurStrengthPx"
+    },
+    {
+      "id": "elementBlur"
+    },
+    {
+      "id": "bottomBar"
+    },
+    {
+      "id": "pureBlack"
+    },
+    {
+      "id": "dynamicTheme"
+    },
+    {
+      "id": "playerStyle"
+    },
+    {
+      "id": "homeStyle"
+    },
+    {
+      "id": "playlistStyle"
+    },
+    {
+      "id": "coverRounding"
+    },
+    {
+      "id": "thumbnailCornerRadius"
+    },
+    {
+      "id": "playerBackground"
+    },
+    {
+      "id": "flagshipBackground"
+    },
+    {
+      "id": "animations"
+    },
+    {
+      "id": "animationSpeed"
+    },
+    {
+      "id": "slimNavBar"
+    },
+    {
+      "id": "playerStatusBar"
+    },
+    {
+      "id": "playerNavBar"
+    },
+    {
+      "id": "swipeDownAnywhere"
+    },
+    {
+      "id": "swipeUpFollows"
+    },
+    {
+      "id": "highRefreshRate"
+    },
+    {
+      "id": "lyricsMotion"
+    },
+    {
+      "id": "lyricsBloom"
+    },
+    {
+      "id": "lyricsSoftLight"
+    },
+    {
+      "id": "lyricsGlow"
+    },
+    {
+      "id": "lyricsTextSize"
+    },
+    {
+      "id": "lyricsLineSpacing"
+    },
+    {
+      "id": "floatingLyrics"
+    },
+    {
+      "id": "carLyrics"
+    },
+    {
+      "id": "romanizeAsMain"
+    },
+    {
+      "id": "translateLyrics"
+    },
+    {
+      "id": "youtubeCaptionTranslation"
+    },
+    {
+      "id": "syncLyricsToVideo"
+    },
+    {
+      "id": "formatBadge"
+    },
+    {
+      "id": "showFormatBadge"
+    },
+    {
+      "id": "formatSampleRate"
+    },
+    {
+      "id": "animatedCanvas"
+    },
+    {
+      "id": "canvas"
+    },
+    {
+      "id": "canvasWifiOnly"
+    },
+    {
+      "id": "canvasBestQuality"
+    },
+    {
+      "id": "youtubeBackground"
+    },
+    {
+      "id": "playVideoBackground"
+    },
+    {
+      "id": "disableVideoAutoplay"
+    },
+    {
+      "id": "studioForVideos"
+    },
+    {
+      "id": "videoQuality"
+    },
+    {
+      "id": "skipSilence"
+    },
+    {
+      "id": "audioNormalization"
+    },
+    {
+      "id": "normalization"
+    },
+    {
+      "id": "persistentQueue"
+    },
+    {
+      "id": "persistentShuffle"
+    },
+    {
+      "id": "autoLoadMore"
+    },
+    {
+      "id": "mixWithOtherApps"
+    },
+    {
+      "id": "resumeOnBluetooth"
+    },
+    {
+      "id": "pauseOnMute"
+    },
+    {
+      "id": "keepPlayingWhenClosed"
+    },
+    {
+      "id": "dontSkipOnFailure"
+    },
+    {
+      "id": "keepScreenOn"
+    },
+    {
+      "id": "crossmixMode"
+    },
+    {
+      "id": "skipBlend"
+    },
+    {
+      "id": "offlineMode"
+    },
+    {
+      "id": "dataSaver"
+    },
+    {
+      "id": "dataSaverMobileOnly"
+    },
+    {
+      "id": "hideExplicit"
+    },
+    {
+      "id": "hideVideoSongs"
+    },
+    {
+      "id": "albumsFromLikedSongs"
+    },
+    {
+      "id": "localAutoMetadata"
+    },
+    {
+      "id": "hideUpdateNotice"
+    },
+    {
+      "id": "pauseSearchHistory"
+    },
+    {
+      "id": "pauseListenHistory"
+    },
+    {
+      "id": "lyricsOrderOverride"
+    },
+    {
+      "id": "showArtistDescription"
+    },
+    {
+      "id": "showArtistSubscribers"
+    },
+    {
+      "id": "showMonthlyListeners"
+    },
+    {
+      "id": "showArtistVideo"
+    },
+    {
+      "id": "audioQuality"
+    },
+    {
+      "id": "downloadQuality"
+    },
+    {
+      "id": "preferUsbDac"
+    },
+    {
+      "id": "hiResOutput"
+    },
+    {
+      "id": "hiFiResampler"
+    },
+    {
+      "id": "spatialAudio"
+    },
+    {
+      "id": "musicHaptics"
+    }
+  ]
+}

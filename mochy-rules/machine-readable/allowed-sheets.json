@@ -1,0 +1,42 @@
+{
+  "kinds": {
+    "native": [
+      "playerMenu",
+      "more",
+      "sleepTimer",
+      "sleep",
+      "output",
+      "audioOutput",
+      "speed",
+      "tempo",
+      "pitch",
+      "songDetails",
+      "details",
+      "about",
+      "streamInfo",
+      "stats",
+      "codec",
+      "share",
+      "addToPlaylist",
+      "playlist",
+      "createPlaylist",
+      "newPlaylist",
+      "lyricsProvider",
+      "lyricsOffset",
+      "lyricsTranslation",
+      "lyricsEditor",
+      "songEdit",
+      "editMetadata",
+      "videoQuality",
+      "canvasQuality",
+      "videoPicker",
+      "devices",
+      "link",
+      "customise",
+      "editPlayer",
+      "songMenu",
+      "playlistMenu",
+      "artistMenu"
+    ]
+  }
+}

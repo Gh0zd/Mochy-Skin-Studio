@@ -1,0 +1,91 @@
+{
+  "kinds": {
+    "playback": [
+      "playPause",
+      "play",
+      "pause",
+      "previous",
+      "prev",
+      "next",
+      "shuffle",
+      "repeat",
+      "forward",
+      "forward10",
+      "seekForward",
+      "rewind",
+      "back10",
+      "seekBack",
+      "forward30",
+      "rewind30",
+      "restart"
+    ],
+    "library": [
+      "like",
+      "library",
+      "addToLibrary",
+      "download",
+      "offline",
+      "pin",
+      "speedDial",
+      "radio",
+      "startRadio",
+      "share"
+    ],
+    "audio": [
+      "volumeUp",
+      "volUp",
+      "volumeDown",
+      "volDown",
+      "mute",
+      "equalizer",
+      "eq",
+      "audioLab",
+      "floatingLyrics",
+      "floating"
+    ],
+    "playerViews": [
+      "lyrics",
+      "queue",
+      "openPlayer",
+      "expandPlayer",
+      "close",
+      "dismiss",
+      "menu",
+      "otherMenu",
+      "more",
+      "customise",
+      "customize",
+      "editor",
+      "editPlayer",
+      "rotate",
+      "fullVideo",
+      "video"
+    ],
+    "navigation": [
+      "artist",
+      "album",
+      "home",
+      "search",
+      "settings",
+      "back"
+    ],
+    "sheetShortcuts": [
+      "sleepTimer",
+      "output",
+      "speed",
+      "songDetails",
+      "streamInfo",
+      "addToPlaylist",
+      "createPlaylist",
+      "lyricsProvider",
+      "lyricsOffset",
+      "lyricsTranslation",
+      "lyricsEditor",
+      "songEdit",
+      "videoQuality",
+      "canvasQuality",
+      "videoPicker",
+      "devices"
+    ]
+  }
+}
